@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "churchInfo": {
+      "title": "Church Information",
+      "description": "General church details and PIX credentials",
+      "fields": {
+        "name": { "type": "string", "description": "Name of the church", "required": true },
+        "pastor": { "type": "string", "description": "Lead pastors names", "required": true },
+        "address": { "type": "string", "description": "Physical address", "required": true },
+        "cnpj": { "type": "string", "description": "CNPJ registration", "required": true },
+        "phone": { "type": "string", "description": "Contact phone number", "required": true },
+        "email": { "type": "string", "description": "Contact email address", "required": true },
+        "pixKey": { "type": "string", "description": "PIX key for contributions", "required": true },
+        "pixKeyType": { "type": "string", "description": "Type of PIX key (CNPJ, Email, Phone, Random)", "required": true }
+      }
+    },
+    "members": {
+      "title": "Church Members",
+      "description": "Registry of church members, leadership, and congregation",
+      "fields": {
+        "name": { "type": "string", "description": "Full name", "required": true },
+        "email": { "type": "string", "description": "Email address", "required": false },
+        "phone": { "type": "string", "description": "Phone number", "required": false },
+        "address": { "type": "string", "description": "Address", "required": false },
+        "cep": { "type": "string", "description": "Postal code", "required": false },
+        "birthDate": { "type": "string", "description": "Date of birth YYYY-MM-DD", "required": false },
+        "baptismDate": { "type": "string", "description": "Date of baptism YYYY-MM-DD", "required": false },
+        "status": { "type": "string", "description": "Member status", "required": true },
+        "role": { "type": "string", "description": "Ecclesiastical role", "required": true },
+        "gender": { "type": "string", "description": "Gender M or F", "required": true },
+        "avatar": { "type": "string", "description": "Avatar image URL", "required": false },
+        "notes": { "type": "string", "description": "Additional notes", "required": false },
+        "canPreach": { "type": "boolean", "description": "Can preach sermons", "required": false },
+        "canDirect": { "type": "boolean", "description": "Can direct services", "required": false }
+      }
+    },
+    "contributions": {
+      "title": "Tithes and Offerings",
+      "description": "Financial contributions and PIX receipts",
+      "fields": {
+        "memberName": { "type": "string", "description": "Name of contributor", "required": true },
+        "memberId": { "type": "string", "description": "Reference member ID", "required": false },
+        "type": { "type": "string", "description": "Contribution type", "required": true },
+        "amount": { "type": "number", "description": "Monetary value", "required": true },
+        "date": { "type": "string", "description": "Date YYYY-MM-DD", "required": true },
+        "paymentMethod": { "type": "string", "description": "PIX, Cash, Card, Transfer", "required": true },
+        "pixReceiptUrl": { "type": "string", "description": "Receipt image or document URL", "required": false },
+        "receiptFileName": { "type": "string", "description": "File name of receipt", "required": false },
+        "referenceMonth": { "type": "string", "description": "Reference month YYYY-MM", "required": false },
+        "notes": { "type": "string", "description": "Notes", "required": false }
+      }
+    },
+    "schedules": {
+      "title": "Worship Schedules",
+      "description": "Schedules for worship services and ministerial teams",
+      "fields": {
+        "date": { "type": "string", "description": "Service date YYYY-MM-DD", "required": true },
+        "time": { "type": "string", "description": "Service time HH:mm", "required": true },
+        "serviceName": { "type": "string", "description": "Service description/title", "required": true },
+        "directorName": { "type": "string", "description": "Director / Dirigente name", "required": true },
+        "directorId": { "type": "string", "description": "Director member ID", "required": false },
+        "preacherName": { "type": "string", "description": "Preacher / Preletor name", "required": true },
+        "preacherId": { "type": "string", "description": "Preacher member ID", "required": false },
+        "worshipLeaderName": { "type": "string", "description": "Worship team leader", "required": false },
+        "mediaTeamName": { "type": "string", "description": "Media and sound team", "required": false },
+        "kidsTeamName": { "type": "string", "description": "Children's ministry team", "required": false },
+        "receptionTeamName": { "type": "string", "description": "Reception team", "required": false },
+        "notes": { "type": "string", "description": "Additional service notes", "required": false }
+      }
+    },
+    "newConverts": {
+      "title": "New Converts",
+      "description": "Discipleship and follow-up for new converts and decisions",
+      "fields": {
+        "name": { "type": "string", "description": "Full name", "required": true },
+        "phone": { "type": "string", "description": "Phone number", "required": true },
+        "email": { "type": "string", "description": "Email address", "required": false },
+        "address": { "type": "string", "description": "Physical address", "required": false },
+        "decisionDate": { "type": "string", "description": "Decision date YYYY-MM-DD", "required": true },
+        "invitedBy": { "type": "string", "description": "Invited by person name", "required": false },
+        "prayerRequest": { "type": "string", "description": "Prayer request text", "required": false },
+        "status": { "type": "string", "description": "Discipleship status", "required": true },
+        "responsiblePastor": { "type": "string", "description": "Assigned leader/pastor", "required": false },
+        "notes": { "type": "string", "description": "Follow-up notes", "required": false }
+      }
+    },
+    "sickVisits": {
+      "title": "Pastoral Care Visits",
+      "description": "Requests and tracking for sick and pastoral visits",
+      "fields": {
+        "patientName": { "type": "string", "description": "Patient or person name", "required": true },
+        "locationType": { "type": "string", "description": "Hospital, Residence, Nursing Home, etc.", "required": true },
+        "addressOrHospital": { "type": "string", "description": "Location details", "required": true },
+        "illnessDetails": { "type": "string", "description": "Reason or illness details", "required": true },
+        "urgency": { "type": "string", "description": "Normal, Medium, Urgent", "required": true },
+        "assignedVisitors": { "type": "array", "description": "Names of assigned visitors", "required": true },
+        "requestDate": { "type": "string", "description": "Date requested YYYY-MM-DD", "required": true },
+        "visitDate": { "type": "string", "description": "Scheduled or visited date", "required": false },
+        "status": { "type": "string", "description": "Visit status", "required": true },
+        "notes": { "type": "string", "description": "Visit notes", "required": false }
+      }
+    },
+    "cashFlow": {
+      "title": "Cash Flow Items",
+      "description": "Financial income and expense records",
+      "fields": {
+        "type": { "type": "string", "description": "Entrada or Saída", "required": true },
+        "category": { "type": "string", "description": "Category name", "required": true },
+        "description": { "type": "string", "description": "Item description", "required": true },
+        "amount": { "type": "number", "description": "Monetary value", "required": true },
+        "date": { "type": "string", "description": "Date YYYY-MM-DD", "required": true },
+        "paymentMethod": { "type": "string", "description": "Payment method", "required": true },
+        "status": { "type": "string", "description": "Concluído or Pendente", "required": true },
+        "campaignName": { "type": "string", "description": "Associated campaign if any", "required": false }
+      }
+    },
+    "systemSettings": {
+      "title": "System Settings",
+      "description": "System operational configuration and PINs",
+      "fields": {
+        "systemPin": { "type": "string", "description": "Operational PIN", "required": false },
+        "adminPin": { "type": "string", "description": "Admin/Financial PIN", "required": false }
+      }
+    }
+  },
+  "roles": {
+    "public": {
+      "description": "All church members and operational staff accessing real-time database",
+      "permissions": ["read", "write"]
+    }
+  }
+}

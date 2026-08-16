@@ -1,0 +1,8 @@
+{
+  "name": "EKKLESIA",
+  "description": "Sistema completo de gestão e administração: controle de membros, dízimos e ofertas com comprovantes PIX em PDF, fluxo de caixa, escalas automáticas de culto, acompanhamento de novos convertidos e gestão de visitas a enfermos.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
